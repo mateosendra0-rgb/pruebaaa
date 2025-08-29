@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cascada “Te amo” — fucsia y morado</title>
+  <style>
+    :root {
+      --fucsia: #ff2ad4;
+      --morado: #8a2be2;
+      --bg: #000;
+    }
+    html, body { height: 100%; margin:0; background: var(--bg); overflow:hidden; }
+    .stage { position: relative; width:100vw; height:100vh; }
+    .word {
+      position:absolute; top:-10vh; font-weight:800;
+      animation: fall linear infinite; white-space:nowrap; user-select:none; pointer-events:none;
+      text-shadow: 0 0 6px currentColor, 0 0 14px currentColor, 0 0 22px rgba(255,255,255,0.1);
+    }
+    @keyframes fall { from{transform:translateY(-15vh);} to{transform:translateY(115vh);} }
+    .fucsia { color: var(--fucsia); }
+    .morado { color: var(--morado); }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage"></div>
+  <script>
+    const stage = document.getElementById('stage');
+    function makeWord(){
+      const w=document.createElement('div');
+      w.className='word '+(Math.random()>.5?'fucsia':'morado');
+      w.textContent='te amo';
+      w.style.left=Math.random()*window.innerWidth+'px';
+      w.style.fontSize=(14+Math.random()*30)+'px';
+      w.style.animationDuration=(5+Math.random()*7)+'s';
+      stage.appendChild(w);
+    }
+    for(let i=0;i<60;i++) makeWord();
+  </script>
+</body>
+</html>
